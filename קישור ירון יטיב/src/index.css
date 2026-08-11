@@ -1,0 +1,318 @@
+@import 'tailwindcss';
+
+/* Brand tokens taken from the logo: gold monogram on near-black lettering,
+   set against a warm marble-inspired neutral. */
+@theme {
+  --color-gold-50: #faf6ec;
+  --color-gold-100: #f3ebd5;
+  --color-gold-200: #e7d5a8;
+  --color-gold-300: #d9bd74;
+  --color-gold-400: #cdac52;
+  --color-gold-500: #c5a03c;
+  --color-gold-600: #a88530;
+  --color-gold-700: #856728;
+  --color-gold-800: #5f4a1e;
+
+  --color-ink-50: #f4f3f2;
+  --color-ink-100: #e4e2e0;
+  --color-ink-200: #c6c2be;
+  --color-ink-400: #6f6963;
+  --color-ink-600: #443f3a;
+  --color-ink-700: #35312d;
+  --color-ink-800: #2a2622;
+  --color-ink-900: #191614;
+  --color-ink-950: #100e0d;
+
+  --color-marble-50: #fbfaf8;
+  --color-marble-100: #f5f3ef;
+  --color-marble-200: #eae7e1;
+  --color-marble-300: #dcd8d0;
+
+  --font-display: 'David Libre', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Assistant', 'Heebo', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    /* Lenis drives scrolling; native smooth-scroll would fight it. */
+    scroll-padding-top: 6rem;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ink-950 text-marble-200 font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-marble-50;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Accessibility widget — see src/lib/a11y.js and AccessibilityWidget.jsx.
+     Text size scales the root em, so every rem-based size and spacing
+     value in the site (including the clamp() headings) scales with it —
+     no need to fight Tailwind's own utility specificity. */
+  html {
+    font-size: calc(100% * var(--a11y-font-scale, 1));
+  }
+
+  html.a11y-reduce-motion *,
+  html.a11y-reduce-motion *::before,
+  html.a11y-reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.a11y-grayscale {
+    filter: grayscale(1);
+  }
+
+  html.a11y-underline a {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+
+  html.a11y-readable-font,
+  html.a11y-readable-font * {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: normal !important;
+  }
+
+  /* High contrast: the site's softer, lower-opacity text colors (used for
+     a quieter editorial tone) trade away contrast — this restores it, and
+     fills in the hollow outline headings so thin 1.5px strokes aren't the
+     only thing carrying the text. */
+  html.a11y-contrast body {
+    background: #000;
+  }
+
+  html.a11y-contrast .text-outline,
+  html.a11y-contrast .text-outline-gold {
+    color: var(--color-marble-50) !important;
+    -webkit-text-stroke: 0 !important;
+  }
+
+  html.a11y-contrast .text-gold-500\/60,
+  html.a11y-contrast .text-gold-500\/70,
+  html.a11y-contrast .text-gold-500\/80 {
+    color: #ffd76a !important;
+  }
+
+  html.a11y-contrast .text-marble-100\/70,
+  html.a11y-contrast .text-marble-100\/75,
+  html.a11y-contrast .text-marble-100\/80,
+  html.a11y-contrast .text-marble-100\/85,
+  html.a11y-contrast .text-marble-200\/30,
+  html.a11y-contrast .text-marble-200\/45,
+  html.a11y-contrast .text-marble-200\/50,
+  html.a11y-contrast .text-marble-200\/60,
+  html.a11y-contrast .text-marble-200\/70,
+  html.a11y-contrast .text-marble-200\/80,
+  html.a11y-contrast .text-marble-200\/85 {
+    color: #ffffff !important;
+  }
+
+  html.a11y-contrast .border-white\/10,
+  html.a11y-contrast .border-white\/15,
+  html.a11y-contrast .border-white\/20,
+  html.a11y-contrast .border-white\/25 {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+  }
+
+  html.a11y-contrast :focus-visible {
+    outline-width: 3px !important;
+    outline-color: #ffd76a !important;
+  }
+}
+
+@layer components {
+  /* Section reveal — driven by the useReveal hook. Subtle, single-shot. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Variants — opt in with data-reveal on an element carrying .reveal */
+  .reveal[data-reveal='scale'] {
+    transform: translateY(1rem) scale(0.94);
+  }
+  .reveal[data-reveal='scale'].is-visible {
+    transform: none;
+  }
+
+  .reveal[data-reveal='right'] {
+    transform: translateX(-2rem);
+  }
+  .reveal[data-reveal='right'].is-visible {
+    transform: none;
+  }
+
+  .reveal[data-reveal='left'] {
+    transform: translateX(2rem);
+  }
+  .reveal[data-reveal='left'].is-visible {
+    transform: none;
+  }
+
+  .reveal[data-reveal='clip'] {
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+  .reveal[data-reveal='clip'].is-visible {
+    clip-path: inset(0 0 0% 0);
+  }
+
+  .hairline {
+    @apply h-px w-16 bg-gold-500;
+  }
+
+  /* Hollow display type — the first line of a heading pair sits as an
+     outline, the second lands solid beneath it. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-marble-50);
+    paint-order: stroke fill;
+  }
+
+  .text-outline-gold {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-gold-500);
+    paint-order: stroke fill;
+  }
+
+  @media (min-width: 640px) {
+    .text-outline {
+      -webkit-text-stroke-width: 1.5px;
+    }
+    .text-outline-gold {
+      -webkit-text-stroke-width: 1.5px;
+    }
+  }
+
+  /* Infinite marquee band. */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  /* Editorial eyebrow label, e.g. { כינוס נכסים. } */
+  .eyebrow {
+    @apply font-display text-sm tracking-[0.12em] text-gold-400;
+  }
+
+  /* Cursor glow — a soft gold light that trails the pointer. Desktop only. */
+  .cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 26rem;
+    height: 26rem;
+    margin: -13rem;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 30;
+    background: radial-gradient(
+      circle,
+      rgba(197, 160, 60, 0.16) 0%,
+      rgba(197, 160, 60, 0.06) 40%,
+      rgba(197, 160, 60, 0) 70%
+    );
+    will-change: transform;
+  }
+
+  /* Film-grain texture, extremely subtle — adds tactile warmth over flat color. */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+
+  /* Masked line-by-line heading reveal (Loft-style). */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+  }
+
+  .line-mask > span {
+    display: block;
+    will-change: transform;
+  }
+
+  /* Link that wipes its duplicate label upward on hover. */
+  .wipe-link {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.2;
+  }
+
+  .wipe-link > span {
+    display: block;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wipe-link > span:last-child {
+    position: absolute;
+    inset: 0;
+    color: var(--color-gold-400);
+    transform: translateY(100%);
+  }
+
+  .wipe-link:hover > span:first-child {
+    transform: translateY(-100%);
+  }
+
+  .wipe-link:hover > span:last-child {
+    transform: translateY(0);
+  }
+}

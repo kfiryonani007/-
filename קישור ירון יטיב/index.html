@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+
+    <title>יטיב &amp; בן דוד — עורך דין נדל״ן | אשקלון</title>
+    <meta
+      name="description"
+      content="משרד עורכי הדין יטיב &amp; בן דוד באשקלון — עו״ד ירון יטיב מתמחה בליווי משפטי בעסקאות נדל״ן זה למעלה מעשר שנים, לצד ייצוג בהליכי כינוס נכסים ושירותי נוטריון."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:title" content="יטיב &amp; בן דוד — עורך דין נדל״ן" />
+    <meta
+      property="og:description"
+      content="ליווי משפטי בעסקאות נדל״ן — למעלה מעשר שנות ניסיון. כינוס נכסים ושירותי נוטריון. אשקלון."
+    />
+    <meta property="og:image" content="/assets/logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Assistant:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Applies saved accessibility preferences (see src/lib/a11y.js) before
+      // the app mounts, so there's no flash of un-adjusted content.
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('a11y-prefs-v1');
+          if (!raw) return;
+          var p = JSON.parse(raw);
+          var steps = [1, 1.125, 1.25, 1.4];
+          var root = document.documentElement;
+          root.style.setProperty('--a11y-font-scale', String(steps[p.fontStep] || 1));
+          if (p.contrast) root.classList.add('a11y-contrast');
+          if (p.grayscale) root.classList.add('a11y-grayscale');
+          if (p.underlineLinks) root.classList.add('a11y-underline');
+          if (p.readableFont) root.classList.add('a11y-readable-font');
+          if (p.reduceMotion) root.classList.add('a11y-reduce-motion');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
